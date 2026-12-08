@@ -1,0 +1,7 @@
+*.xcodeproj
+Sources/Info.plist
+WhisperModel/
+build/
+.DS_Store
+*.ipa
+Payload/

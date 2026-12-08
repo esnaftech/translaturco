@@ -1,10 +1,10 @@
 import SwiftUI
 
-enum Tab: Hashable { case talk, text, camera, listen, phrases, setup }
+enum Screen: Hashable { case talk, text, camera, listen, phrases, setup }
 
 @MainActor
 final class Router: ObservableObject {
-    @Published var tab: Tab = .talk
+    @Published var tab: Screen = .talk
     /// Sesli komutla başka sekmeye iletilen istekler.
     @Published var startListening = false
     @Published var pendingText: (text: String, to: Lang)?
@@ -35,17 +35,17 @@ struct RootView: View {
     var body: some View {
         TabView(selection: $router.tab) {
             ConversationView()
-                .tabItem { Label("Konuşma", systemImage: "bubble.left.and.bubble.right.fill") }.tag(Tab.talk)
+                .tabItem { Label("Konuşma", systemImage: "bubble.left.and.bubble.right.fill") }.tag(Screen.talk)
             TextTranslateView()
-                .tabItem { Label("Metin", systemImage: "character.bubble") }.tag(Tab.text)
+                .tabItem { Label("Metin", systemImage: "character.bubble") }.tag(Screen.text)
             CameraTranslateView()
-                .tabItem { Label("Kamera", systemImage: "camera.viewfinder") }.tag(Tab.camera)
+                .tabItem { Label("Kamera", systemImage: "camera.viewfinder") }.tag(Screen.camera)
             ListenView()
-                .tabItem { Label("Dinle", systemImage: "ear") }.tag(Tab.listen)
+                .tabItem { Label("Dinle", systemImage: "ear") }.tag(Screen.listen)
             PhrasebookView()
-                .tabItem { Label("Rehber", systemImage: "book") }.tag(Tab.phrases)
+                .tabItem { Label("Rehber", systemImage: "book") }.tag(Screen.phrases)
             SetupView()
-                .tabItem { Label("Hazırlık", systemImage: "checklist") }.tag(Tab.setup)
+                .tabItem { Label("Hazırlık", systemImage: "checklist") }.tag(Screen.setup)
         }
         .tint(.red)
     }

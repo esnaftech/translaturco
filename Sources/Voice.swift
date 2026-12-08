@@ -1,4 +1,5 @@
 import AVFoundation
+import Combine
 import WhisperKit
 
 /// Cihaz içi ses tanıma (uygulamaya gömülü Whisper modeli).
@@ -61,7 +62,7 @@ final class Recorder: ObservableObject {
 
     /// continuous: her cümleden sonra dinlemeye devam eder.
     @MainActor
-    func start(continuous: Bool, onSegment: @escaping ([Float]) -> Void) async -> Bool {
+    func start(continuous: Bool, onSegment: @escaping @Sendable ([Float]) -> Void) async -> Bool {
         stop(deliver: false)
         guard await AVAudioApplication.requestRecordPermission() else { return false }
         do {

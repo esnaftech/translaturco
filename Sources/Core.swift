@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import Translation
 
 enum Lang: String, CaseIterable, Identifiable, Codable {

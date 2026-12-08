@@ -31,7 +31,7 @@ final class Camera: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBu
     private var device: AVCaptureDevice?
     private var last = Date.distantPast
     /// Her ~0,7 saniyede bir kare verir; `done` çağrılana kadar yenisi gelmez.
-    var onFrame: ((CGImage, @escaping () -> Void) -> Void)?
+    var onFrame: (@Sendable (CGImage, @escaping @Sendable () -> Void) -> Void)?
     private var busy = false
 
     func start() {

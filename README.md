@@ -17,7 +17,7 @@ Sesli komutlar: “kamerayı aç”, “dinlemeye başla”, “rehberi aç”, 
 ## Derleme (Windows)
 
 1. GitHub'da boş bir repo aç ve bu klasörü `main` dalına yükle.
-2. **Actions → Build IPA** bitince `Translaturco-ipa` dosyasını indir ve zip'i aç.
+2. Codemagic'te repoyu ekle; derleme bitince `Translaturco.ipa` dosyasını indir.
    Ses modeli (~630 MB) derleme sırasında uygulamanın içine gömülür.
 3. **Sideloadly** ile iPhone'a yükle.
 4. iPhone: **Ayarlar → Genel → VPN ve Aygıt Yönetimi → Güven**.
